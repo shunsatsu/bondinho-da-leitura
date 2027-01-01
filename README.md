@@ -31,7 +31,53 @@ reservas ou painel administrativo.
 
 ## Execução local
 
-Crie e ative um ambiente virtual:
+Pré-requisitos: Python 3.14 e PostgreSQL 18.
+
+1. Crie e ative o ambiente virtual e instale as dependências:
+
+   ```powershell
+   python -m venv .venv
+   .venv\Scripts\activate
+   pip install -r requirements.txt
+   ```
+
+   No Linux ou macOS, ative com `source .venv/bin/activate`.
+
+2. Crie o banco com os dados de exemplo:
+
+   ```bash
+   createdb -U postgres bondinho_leitura
+   psql -U postgres -d bondinho_leitura -f database/schema.sql
+   psql -U postgres -d bondinho_leitura -f database/seed.sql
+   psql -U postgres -d bondinho_leitura -f database/seed_conteudo.sql
+   ```
+
+3. Copie `.env.example` para `.env` e informe a senha do seu PostgreSQL.
+
+4. Inicie a aplicação e abra http://127.0.0.1:5000:
+
+   ```bash
+   python app.py
+   ```
+
+## Testes
+
+Com o banco criado, rode:
 
 ```bash
-python -m venv .venv
+python -m pytest
+```
+
+O GitHub Actions executa os mesmos testes a cada envio para a `main` e a cada pull request.
+
+## Estrutura
+
+```text
+app.py          criação da aplicação
+config.py       configurações lidas do .env
+controllers/    rotas das páginas
+services/       consultas ao banco
+database/       conexão, tabelas e dados de exemplo
+templates/      páginas HTML
+tests/          testes das rotas e do banco
+```
